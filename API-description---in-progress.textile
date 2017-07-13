@@ -28,11 +28,11 @@ and E_tradeid is obtained from running the Ethereum Lock function
 //Funding the seller side
 Seller_Fund(){
 
-E_tradeid = Eth_lock(E_seller_ad, E_buyer_ad, E_tradeid E_amount, Hash(secret))
+E_tradeid = Eth_lock(E_seller_ad, E_buyer_ad, E_lock_time,E_amount, Hash(secret))
 }
 Buyer_fund(){
 
-Z_fundtxid = Zcash_Fund(Z_p2sh)
+Z_fundtxid = Zcash_Fund(Z_p2sh,Z_amount)
 }
 Seller_Redeem(){
 Zcash_redeem(Z_redeemscript,Z_privkey,secret,Z_p2sh)  
