@@ -14,13 +14,14 @@ E_amount
 secret
 Z_privkey
 E_privkey
-
+Z_p2sh
 E_lock_time - number of blocks from lock when fund unlocked
 
 Z_lock_time - number of blocks from lock when fund unlocked
 
-Constructor taking these parameters.
-
+Constructor taking these parameters, except Z_lock_time, and Z_p2sh
+that he computes from the others; Z_p2sh using 
+Zcash_getp2sh(Z_seller_ad,Z_buyer_ad,Z_amount,Z_lock_time)
 *Funding the seller side
 Seller_Fund()
 
@@ -33,4 +34,11 @@ Buyer_fund()
 Calls Zcash_Fund(Z_seller_ad,Z_buyer_ad,Hash(secret),Z_amount, Z_lock_time)
 
 Seller_Redeem(){
-Calls Zcash_Redemm(Z_seller_ad,Z_buyer_ad
+Calls Zcash_redeem(Z_seller_ad,Z_buyer_ad,secret,Z_p2sh)  
+* This Zcash method can find the transaction to the p2sh.
+}
+Buyer_Redeem(){
+gets secret =  Zcash_parse_secret(Z_p2sh)
+Then runs Ethereum unlock function with (tradeid,secret)
+}
+
