@@ -28,22 +28,19 @@ and E_tradeid is obtained from running the Ethereum Lock function
 //Funding the seller side
 Seller_Fund(){
 
-Calls Ethereum lock function
-
-with E_seller_ad, E_buyer_ad, E_tradeid E_amount, Hash(secret)
+E_tradeid = Eth_lock(E_seller_ad, E_buyer_ad, E_tradeid E_amount, Hash(secret))
 }
 Buyer_fund(){
 
 Z_fundtxid = Zcash_Fund(Z_p2sh)
 }
 Seller_Redeem(){
-Calls Zcash_redeem(Z_redeemscript,Z_privkey,secret,Z_p2sh)  
+Zcash_redeem(Z_redeemscript,Z_privkey,secret,Z_p2sh)  
 //This Zcash method can find the transaction to the p2sh.
 }
 Buyer_Redeem(){
-gets secret =  Zcash_parse_secret(Z_p2sh)
-Then runs Ethereum unlock function with (tradeid,secret)
-Then tries to get a reund using
-Zcash_refund(Z_redeemscript,Z_privkey,Z_p2sh)
+secret =  Zcash_parse_secret(Z_p2sh)
+Eth_unlock(tradeid,secret)
+Zcash_refund(Z_redeemscript,Z_privkey,Z_p2sh,Z_fund_txid) //tries also to refund their own fundtx
 }
 
