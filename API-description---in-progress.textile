@@ -34,7 +34,7 @@ Calls Zcash_Fund(Z_seller_ad,Z_buyer_ad,Hash(secret),Z_amount, Z_lock_time)
 
 Seller_Redeem(){
 Calls Zcash_redeem(Z_seller_ad,Z_buyer_ad,Z_privkey,secret,Z_p2sh)  
-* This Zcash method can find the transaction to the p2sh.
+//This Zcash method can find the transaction to the p2sh.
 }
 Buyer_Redeem(){
 gets secret =  Zcash_parse_secret(Z_p2sh)
