@@ -11,7 +11,6 @@ E_seller_ad, E_buyer_ad
 Z_amount 
 E_amount
 secret
-Z_privkey
 Z_p2sh
 Z_redeemscript
 Z_fund_txid - the txid of the fund tx on the Zcash side
@@ -43,6 +42,6 @@ Zcash_redeem(Z_redeemscript,Z_privkey,secret,Z_p2sh)
 Buyer_Redeem(){
 secret =  Zcash_parse_secret(Z_p2sh)
 Eth_unlock(tradeid,secret)
-Zcash_refund(Z_redeemscript,Z_privkey,Z_p2sh,Z_fund_txid) //tries also to refund their own fundtx
+Zcash_refund(Z_redeemscript,Z_buyer_ad,Z_p2sh,Z_fund_txid) //tries also to refund their own fundtx
 }
 
