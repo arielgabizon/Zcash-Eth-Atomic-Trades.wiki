@@ -1,5 +1,4 @@
 API draft:
-Assuming for now lock time (number of blocks till lock) is fixed
 Will be written in Javascript
 
 Assuming Seller is always ETH side
@@ -20,7 +19,10 @@ E_lock_time - number of blocks from lock when fund unlocked
 Z_seller_ad 
 Z_lock_time - number of blocks from lock when fund unlocked
 E_tradeid
-Constructor taking these parameters, except Z_lock_time, and Z_p2sh
+Role = {seller,buyer}
+
+  
+ taking these parameters, except Z_lock_time, and Z_p2sh
 that he computes farom the others; Z_p2sh and Z_redeemscript using .
 Zcash_getredeemscript_and_p2sh(Z_seller_ad,Z_buyer_ad,Z_amount,Z_lock_time)
 
