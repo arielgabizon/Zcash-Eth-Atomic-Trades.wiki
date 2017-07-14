@@ -36,7 +36,7 @@ Buyer_fund(){
 Z_fundtxid = Zcash_Fund(Z_p2sh,Z_amount)
 }
 Seller_Redeem(){
-Zcash_redeem(Z_redeemscript,Z_privkey,secret,Z_p2sh)  
+Zcash_redeem(Z_redeemscript,Z_seller_ad,secret,Z_p2sh)  
 //This Zcash method can find the transaction to the p2sh.
 }
 Buyer_Redeem(){
