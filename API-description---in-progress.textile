@@ -3,23 +3,18 @@ Will be written in Javascript
 
 Assuming Seller is always ETH side
 Buyer is always Zcash side.
-Class Trade:
+Class Trade :
 contains addresses:
-Z_seller_ad, Z_buyer_ad
-E_seller_ad, E_buyer_ad
-
-Z_amount 
+Z_contract = (Z_buyer, Z_seller,Z_amount,Z_p2sh,Z_redeemscript,Z_fund_txid,Z_lock_increment)
+E_seller, E_buyer
 E_amount
 secret
-Z_p2sh
-Z_redeemscript
-Z_fund_txid - the txid of the fund tx on the Zcash side
 E_lock_time - number of blocks from lock when fund unlocked
-Z_seller_ad 
-Z_lock_time - number of blocks from lock when fund unlocked
 E_tradeid
 Role = {seller,buyer}
 
+BuyerTrade(E_buyer,E_seller,E_tradeid,E_amount,Z_amount,Z_seller){
+  Z_contract = Zcash_get_contract(Z_buyer,Z_seller,hash_of_secret,Z_lock_increment)
   
  taking these parameters, except Z_lock_time, and Z_p2sh
 that he computes farom the others; Z_p2sh and Z_redeemscript using .
